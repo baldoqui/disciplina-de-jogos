@@ -1,4 +1,6 @@
+#include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/View.hpp>
 #include <iostream>
 
 #include <SFML/Graphics.hpp>
@@ -23,6 +25,9 @@ int main() {
 
   sf::RenderWindow window(sf::VideoMode({width, height}), "Game");
   window.setFramerateLimit(60);
+
+  sf::View view(sf::FloatRect({0.f, 0.f}, {float(width), float(height)}));
+  window.setView(view);
 
   // run the program as long as the window is open
   while (window.isOpen()) {
