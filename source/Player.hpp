@@ -35,8 +35,23 @@ public:
   void draw(sf::RenderTarget &target) const;
 
 private:
+  /// Finds the first wall tile the player overlaps.
+  /// @return true and its column/row in col/row, or false if there is none.
+  bool findWall(const TileMap &map, int &col, int &row) const;
+
+  /// Pushes the player out of walls along each axis after it has moved.
+  void resolveX(const TileMap &map);
+  void resolveY(const TileMap &map);
+
   /// Horizontal speed, in pixels per second.
   static constexpr float SPEED = 250.0f;
+
+  static constexpr float GRAVITY = 1800.0f;
+
+  /// Initial upward speed of a jump, in pixels per second.
+  static constexpr float JUMP_SPEED = 850.0f;
+
+  bool m_onGround{false};
 
   sf::RectangleShape m_shape;
 };
