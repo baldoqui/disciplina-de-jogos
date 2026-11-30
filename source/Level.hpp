@@ -5,7 +5,6 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "Global.hpp"
 #include "TileMap.hpp"
 
 /**
