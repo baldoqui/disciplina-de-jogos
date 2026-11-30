@@ -10,19 +10,8 @@
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/VideoMode.hpp>
 
-#include "Entity.hpp"
-#include "Global.hpp"
 #include "Level.hpp"
-
-void update(float dt, Entity &player) {
-  const float SPEED = 250;
-
-  bool leftKey = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left);
-  bool righKey = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right);
-
-  player.body.velocity.x = (righKey - leftKey) * SPEED;
-  player.body.integrate(dt);
-}
+#include "Player.hpp"
 
 int main() {
   Level level;
@@ -44,15 +33,7 @@ int main() {
   float acc = 0.f;
   const float DT = 1.f / 60.f;
 
-  Entity player;
-  player.id = PLAYER_ID;
-  player.body.position = level.tiles().toWorld(2, 10);
-
-  const sf::Vector2f half{player.collision.halfExtents.x,
-                          player.collision.halfExtents.y};
-  sf::RectangleShape playerShape(half * 2.f);
-  playerShape.setOrigin(half);
-  playerShape.setFillColor(sf::Color(230, 140, 40));
+  Player player(level.tiles().toWorld(2, 10));
 
   // run the program as long as the window is open
   while (window.isOpen()) {
@@ -63,7 +44,7 @@ int main() {
 
     acc += std::min(clock.restart().asSeconds(), 0.25f);
     while (acc >= DT) {
-      update(DT, player);
+      player.update(DT, level.tiles());
       acc -= DT;
     }
 
@@ -71,8 +52,7 @@ int main() {
 
     level.draw(window);
 
-    playerShape.setPosition({player.body.position.x, player.body.position.y});
-    window.draw(playerShape);
+    player.draw(window);
 
     window.display();
   }
