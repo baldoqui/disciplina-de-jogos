@@ -1,6 +1,7 @@
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/View.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <iostream>
 
@@ -11,7 +12,7 @@
 
 #include "Entity.hpp"
 #include "Global.hpp"
-#include "TileMap.hpp"
+#include "Level.hpp"
 
 void update(float dt, Entity &player) {
   const float SPEED = 250;
@@ -24,21 +25,19 @@ void update(float dt, Entity &player) {
 }
 
 int main() {
-  TileMap map;
-  bool ok = map.loadCSV("assets/fase1.csv");
+  Level level;
+  bool ok = level.load("assets/fase1.csv");
   if (!ok) {
-    std::cerr << "Error loading scene";
+    std::cerr << "Error loading scene\n";
     return 1;
   }
 
-  unsigned int width, height;
-  width = static_cast<unsigned int>(map.width() * TILE_SIZE);
-  height = static_cast<unsigned int>(map.height() * TILE_SIZE);
+  sf::Vector2u size = level.pixelSize();
 
-  sf::RenderWindow window(sf::VideoMode({width, height}), "Game");
+  sf::RenderWindow window(sf::VideoMode(size), "Game");
   window.setFramerateLimit(60);
 
-  sf::View view(sf::FloatRect({0.f, 0.f}, {float(width), float(height)}));
+  sf::View view(sf::FloatRect({0.f, 0.f}, {float(size.x), float(size.y)}));
   window.setView(view);
 
   sf::Clock clock;
@@ -47,7 +46,7 @@ int main() {
 
   Entity player;
   player.id = PLAYER_ID;
-  player.body.position = map.toWorld(2, 10);
+  player.body.position = level.tiles().toWorld(2, 10);
 
   const sf::Vector2f half{player.collision.halfExtents.x,
                           player.collision.halfExtents.y};
@@ -70,15 +69,7 @@ int main() {
 
     window.clear(sf::Color::White);
 
-    sf::RectangleShape tile({TILE_SIZE, TILE_SIZE});
-    tile.setFillColor(sf ::Color(110, 75, 50));
-
-    for (int row = 0; row < map.height(); row++)
-      for (int col = 0; col < map.width(); col++)
-        if (map.isWall(col, row)) {
-          tile.setPosition({col * TILE_SIZE, row * TILE_SIZE});
-          window.draw(tile);
-        }
+    level.draw(window);
 
     playerShape.setPosition({player.body.position.x, player.body.position.y});
     window.draw(playerShape);
