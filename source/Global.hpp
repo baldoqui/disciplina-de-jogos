@@ -40,6 +40,10 @@ constexpr EntityId INITIAL_ENTITY_ID = 1000;
 // --- Tile matrix legend ----------------------------------------------------
 constexpr int EMPTY_TILE = 0;   ///< A free, walkable cell.
 constexpr int WALL_TILE  = 1;   ///< A solid cell (blocks movement).
+constexpr int FISH_TILE    = 2; ///< Collectable fish (not solid).
+constexpr int EXIT_TILE    = 3; ///< Level exit (not solid).
+constexpr int PATROL_TILE  = 4; ///< Spawn of a patrolling enemy (not solid).
+constexpr int SHOOTER_TILE = 5; ///< Spawn of a shooting enemy (not solid).
 
 // --- Spatial constants -----------------------------------------------------
 /// Common default size, in pixels, of a tile, a sprite and an NPC: they are

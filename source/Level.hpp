@@ -2,10 +2,20 @@
 #define GAME_LEVEL_HPP
 
 #include <string>
+#include <vector>
 
 #include <SFML/Graphics.hpp>
 
 #include "TileMap.hpp"
+#include "Vector2D.hpp"
+
+/// Positions (tile centres, in pixels) of the special tiles found in the CSV.
+struct LevelMarkers {
+  std::vector<Vector2D> fish;
+  std::vector<Vector2D> patrols;
+  std::vector<Vector2D> shooters;
+  Vector2D exit;
+};
 
 /**
  * @file Level.hpp
@@ -32,8 +42,11 @@ public:
   /// Level size in pixels (width * TILE_SIZE, height * TILE_SIZE).
   [[nodiscard]] sf::Vector2u pixelSize() const noexcept;
 
+  [[nodiscard]] const LevelMarkers &markers() const noexcept;
+
 private:
   TileMap m_tiles;
+  LevelMarkers m_markers;
 };
 
 #endif // GAME_LEVEL_HPP
